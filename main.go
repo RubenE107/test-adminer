@@ -29,7 +29,7 @@ func main() {
 			if err = db.Ping(); err != nil {
 				log.Printf("No se pudo conectar a la BD (¿está lista?): %v", err)
 			} else {
-				log.Println("Conectado a PostgreSQL exitosamente")
+				log.Println("conectado a PostgreSQL exitosamente")
 			}
 		}
 	}

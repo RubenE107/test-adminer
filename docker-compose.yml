@@ -1,0 +1,28 @@
+services:
+  app:
+    image: ghcr.io/rubene107/test-adminer:latest
+    container_name: test-adminer-app
+    restart: unless-stopped
+    env_file: .env.db
+    environment:
+      PORT: "8080"
+    networks:
+      atlas_default:
+        aliases:
+          - test-adminer-app
+
+  # --- NUEVO SERVICIO: ADMINER ---
+  adminer:
+    image: adminer:latest
+    container_name: test-adminer-adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    networks:
+      atlas_default:
+        aliases:
+          - test-adminer-adminer
+
+networks:
+  atlas_default:
+    external: true

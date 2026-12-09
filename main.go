@@ -23,7 +23,7 @@ func main() {
 	if dbURL != "" {
 		db, err = sql.Open("postgres", dbURL)
 		if err != nil {
-			log.Printf("Error al preparar la conexión a BD: %v", err)
+			log.Printf("Erro al preparar la conexión a BD: %v", err)
 		} else {
 			defer db.Close()
 			if err = db.Ping(); err != nil {

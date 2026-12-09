@@ -11,18 +11,6 @@ services:
         aliases:
           - test-adminer-app
 
-  # --- NUEVO SERVICIO: ADMINER ---
-  adminer:
-    image: adminer:latest
-    container_name: test-adminer-adminer
-    restart: unless-stopped
-    environment:
-      ADMINER_DEFAULT_SERVER: postgres
-    networks:
-      atlas_default:
-        aliases:
-          - test-adminer-adminer
-
 networks:
   atlas_default:
     external: true
